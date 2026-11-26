@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Choir Looper</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pirata+One&family=Nunito:wght@600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
@@ -40,7 +40,6 @@
   body.theme-chaos { background: #1a0a2e; color: #fff; }
   /* Lofi Girl: warm dusk study room, rain on the window */
   body.theme-lofi { background: linear-gradient(180deg, #241b24 0%, #392a2c 55%, #4b3430 100%); background-attachment: fixed; color: #f3dcc4; }
-  body.theme-halloween { background: linear-gradient(180deg, #0d0814 0%, #1d0f26 55%, #2a1420 100%); background-attachment: fixed; color: #efe2cf; }
 
   /* ===== ANIMATED BACKGROUND ===== */
   #sceneCanvas {
@@ -49,12 +48,11 @@
   }
   body.theme-chaos #sceneCanvas,
   body.theme-deepsea #sceneCanvas,
-  body.theme-halloween #sceneCanvas,
   body.theme-lofi #sceneCanvas { display: block; }
   body.theme-chaos .main-content,
   body.theme-deepsea .main-content,
-  body.theme-halloween .main-content,
-  body.theme-lofi .main-content { position: relative; z-index: 1; }
+  body.theme-lofi .main-content,
+  body.theme-vamp .main-content { position: relative; z-index: 1; }
 
   .main-content { display: flex; flex-direction: column; align-items: center; width: 100%; }
 
@@ -76,7 +74,6 @@
     animation: rainbowText 1.5s linear infinite;
   }
   .theme-lofi h1 { color: #f0b184; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
-  .theme-halloween h1 { color: #ff8c2e; text-shadow: 0 0 16px rgba(255,140,46,0.45), 0 2px 10px rgba(0,0,0,0.6); }
   @keyframes rainbowText { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
 
   .subtitle {
@@ -88,7 +85,6 @@
   .theme-deepsea .subtitle { background: rgba(79,242,233,0.1); color: #bff4ee; }
   .theme-chaos .subtitle { background: rgba(255,0,255,0.3); color: #0ff; }
   .theme-lofi .subtitle { background: rgba(0,0,0,0.3); color: #e9c9ab; }
-  .theme-halloween .subtitle { background: rgba(0,0,0,0.35); color: #e8cfb4; }
 
   /* ===== BUTTONS ===== */
   .btn {
@@ -129,10 +125,6 @@
   .theme-lofi .btn:hover { background: rgba(0,0,0,0.45); }
   .theme-lofi .btn.primary { background: #e0955e; color: #2b1f1d; border-color: #f0b184; }
   .theme-lofi .btn.active { background: #c98fa0; color: #2b1f1d; border-color: #e6b3c0; }
-  .theme-halloween .btn { background: rgba(0,0,0,0.4); color: #e6d6c2; border-color: rgba(196,98,30,0.55); }
-  .theme-halloween .btn:hover { background: rgba(0,0,0,0.5); }
-  .theme-halloween .btn.primary { background: #b4561a; color: #fbeadb; border-color: #d0702c; }
-  .theme-halloween .btn.active { background: #5e3a8e; color: #efe4fb; border-color: #8461b4; }
 
   /* ===== TOP ROW ===== */
   .upload-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -157,7 +149,6 @@
   .theme-deepsea .track { background: rgba(2,16,30,0.6); border: 1px solid rgba(79,242,233,0.22); }
   .theme-chaos .track { background: rgba(0,0,0,0.5); border: 1px solid #ff00ff; }
   .theme-lofi .track { background: rgba(0,0,0,0.3); border: 1px solid rgba(240,177,132,0.22); }
-  .theme-halloween .track { background: rgba(10,5,16,0.45); border: 1px solid rgba(155,107,214,0.25); }
 
   .track.dim .track-wave { opacity: 0.3; }
   .track.dim .track-name { opacity: 0.55; }
@@ -184,7 +175,6 @@
   .theme-deepsea .mini { border-color: rgba(79,242,233,0.5); }
   .theme-chaos .mini { border-color: #ff0; }
   .theme-lofi .mini { border-color: rgba(240,177,132,0.5); }
-  .theme-halloween .mini { border-color: rgba(196,98,30,0.6); }
   .mini.mute { display: inline-flex; align-items: center; justify-content: center; }
   .mini svg { width: 18px; height: 18px; display: block; }
   .mini.on { background: #ff3d68; color: #fff; border-color: #ff3d68; }
@@ -202,7 +192,6 @@
   .theme-deepsea .track-wave { background: rgba(2,16,30,0.85); }
   .theme-chaos .track-wave { background: rgba(0,0,0,0.55); }
   .theme-lofi .track-wave { background: rgba(24,15,18,0.72); }
-  .theme-halloween .track-wave { background: rgba(12,6,18,0.78); }
   .track-wave canvas { width: 100%; height: 100%; display: block; }
 
   .sel-overlay { position: absolute; top: 0; height: 100%; pointer-events: none; display: none; }
@@ -218,7 +207,6 @@
   .theme-deepsea .sel-overlay { color: #4ff2e9; background: rgba(79,242,233,0.18); border-left: 2px solid #4ff2e9; border-right: 2px solid #4ff2e9; }
   .theme-chaos .sel-overlay { color: #0ff; background: rgba(255,0,255,0.3); border-left: 2px solid #0ff; border-right: 2px solid #0ff; }
   .theme-lofi .sel-overlay { color: #f0b184; background: rgba(240,177,132,0.2); border-left: 2px solid #f0b184; border-right: 2px solid #f0b184; }
-  .theme-halloween .sel-overlay { color: #ff8c2e; background: rgba(255,140,46,0.18); border-left: 2px solid #ff8c2e; border-right: 2px solid #ff8c2e; }
 
   .ph { position: absolute; top: 0; height: 100%; width: 2px; pointer-events: none; display: none; }
   .theme-dark .ph { background: #e3c08d; }
@@ -226,7 +214,6 @@
   .theme-deepsea .ph { background: #eafffc; box-shadow: 0 0 12px #4ff2e9; }
   .theme-chaos .ph { background: #ff0; }
   .theme-lofi .ph { background: #fff1e0; box-shadow: 0 0 10px rgba(240,177,132,0.8); }
-  .theme-halloween .ph { background: #fff4e0; box-shadow: 0 0 10px rgba(255,140,46,0.8); }
 
   /* empty state doubles as a drop zone; tapping it opens the file picker */
   .empty-hint {
@@ -242,8 +229,6 @@
   .theme-chaos .empty-hint strong { color: #ff0; }
   .theme-lofi .empty-hint { background: rgba(0,0,0,0.35); color: #f3dcc4; border-color: rgba(240,177,132,0.5); }
   .theme-lofi .empty-hint strong { color: #f0b184; }
-  .theme-halloween .empty-hint { background: rgba(0,0,0,0.4); color: #efe2cf; border-color: rgba(255,140,46,0.5); }
-  .theme-halloween .empty-hint strong { color: #ff8c2e; }
   .theme-deepsea .empty-hint strong { color: #4ff2e9; }
 
   /* ===== HINTS + TIME INPUTS ===== */
@@ -258,7 +243,6 @@
   .theme-deepsea .drag-hint { background: rgba(2,16,30,0.75); color: #bff4ee; }
   .theme-chaos .drag-hint { background: rgba(0,0,0,0.7); color: #0ff; }
   .theme-lofi .drag-hint { background: rgba(0,0,0,0.4); color: #f3dcc4; }
-  .theme-halloween .drag-hint { background: rgba(0,0,0,0.45); color: #efe2cf; }
 
   /* section readout in the transport: "Section 0:22 – 0:27 x" or "Whole song" */
   .section-line { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 1rem; }
@@ -280,7 +264,6 @@
   .theme-deepsea .section-line input { background: rgba(2,16,30,0.85); color: #eafffc; border-color: rgba(79,242,233,0.55); }
   .theme-chaos .section-line input { background: rgba(0,0,0,0.7); color: #ff0; border-color: #ff00ff; }
   .theme-lofi .section-line input { background: rgba(24,15,18,0.85); color: #f3dcc4; border-color: rgba(240,177,132,0.5); }
-  .theme-halloween .section-line input { background: rgba(12,6,18,0.85); color: #efe2cf; border-color: rgba(196,98,30,0.6); }
 
   /* ===== CONTROLS ===== */
   .controls { display: none; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
@@ -322,7 +305,6 @@
   .theme-deepsea .instructions { background: rgba(2,16,30,0.7); color: #bff4ee; border: 1px solid rgba(79,242,233,0.3); }
   .theme-chaos .instructions { background: rgba(0,0,0,0.55); color: #0ff; border: 1px solid #ff00ff; }
   .theme-lofi .instructions { background: rgba(0,0,0,0.32); color: #f3dcc4; border: 1px solid rgba(240,177,132,0.25); }
-  .theme-halloween .instructions { background: rgba(0,0,0,0.38); color: #efe2cf; border: 1px solid rgba(155,107,214,0.3); }
   .instructions ol { list-style: none; counter-reset: step; display: inline-block; text-align: left; line-height: 1.7; }
   .instructions li { counter-increment: step; }
   .instructions li::before { content: counter(step) '.'; display: inline-block; width: 1.4em; opacity: 0.6; }
@@ -332,7 +314,6 @@
   .theme-deepsea .instructions strong { color: #4ff2e9; }
   .theme-chaos .instructions strong { color: #ff0; }
   .theme-lofi .instructions strong { color: #f0b184; }
-  .theme-halloween .instructions strong { color: #ff8c2e; }
 
   .other-link { margin-top: 14px; font-weight: 800; font-size: 1rem; }
   .other-link a { color: inherit; }
@@ -361,10 +342,6 @@
   .theme-pick.tp-lofi {
     background: linear-gradient(135deg, #4b3430, #e0955e);
     color: #fff1e0; border-color: rgba(240,177,132,0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-  }
-  .theme-pick.tp-halloween {
-    background: linear-gradient(135deg, #24112c 35%, #b4561a);
-    color: #fbeadb; border-color: rgba(180,86,26,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
   /* keep each button's colours inside its outline, so the thin line doesn't pick up the gradient
      (comes after the per-theme backgrounds, which would otherwise reset it) */
@@ -432,23 +409,167 @@
     .theme-switcher { gap: 4px; }
     .theme-pick { padding: 6px 9px; font-size: 0.8rem; white-space: nowrap; }
   }
+
+  /* ===== VAMP: blood moon, bats, a castle with its vampire, a peeking coffin, falling rose petals ===== */
+  body.theme-vamp { background: linear-gradient(180deg, #050106 0%, #12030c 40%, #220714 75%, #2e0a1a 100%); background-attachment: fixed; color: #f3dde2; }
+  .theme-vamp h1 { font-family: 'Pirata One', 'Fredoka One', serif; font-weight: 400; text-transform: none; letter-spacing: 1px; font-size: 3rem; line-height: 1; color: #ff4d6d; text-shadow: 0 0 18px rgba(255,40,80,0.65), 0 2px 8px rgba(0,0,0,0.8); margin-bottom: 6px; }
+  .theme-vamp .subtitle { background: rgba(18,4,12,0.55); color: #e6c3cb; }
+  .theme-vamp .btn { background: rgba(30,6,16,0.6); color: #f3dde2; border-color: rgba(224,72,95,0.45); }
+  .theme-vamp .btn:hover { background: rgba(30,6,16,0.78); }
+  .theme-vamp .btn.primary { background: #b3122e; color: #fff0f2; border-color: #e0485f; box-shadow: 0 0 16px rgba(224,40,70,0.45); }
+  .theme-vamp .btn.active { background: #5b2a86; color: #f3e8ff; border-color: #8b5cc0; box-shadow: 0 0 12px rgba(139,92,192,0.5); }
+  .theme-vamp .track { background: rgba(18,4,12,0.66); border: 1px solid rgba(224,72,95,0.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .theme-vamp .mini { border-color: rgba(224,72,95,0.45); }
+  .theme-vamp .mini.on { background: #a63d5a; border-color: #c45673; color: #fff0f2; }
+  .theme-vamp .mini.on.solo { background: #d4a24c; border-color: #e8bd6a; color: #2a1406; }
+  .theme-vamp .track-wave { background: rgba(10,2,6,0.8); }
+  .theme-vamp .sel-overlay { color: #d4a24c; background: rgba(212,162,76,0.2); border-left: 2px solid #d4a24c; border-right: 2px solid #d4a24c; }
+  .theme-vamp .ph { background: #ffe9ec; box-shadow: 0 0 10px rgba(255,60,90,0.9); }
+  .theme-vamp .empty-hint { background: rgba(18,4,12,0.6); color: #f3dde2; border-color: rgba(224,72,95,0.5); }
+  .theme-vamp .empty-hint strong { color: #ff4d6d; }
+  .theme-vamp .drag-hint { background: rgba(18,4,12,0.6); color: #f3dde2; }
+  .theme-vamp .section-line input { background: rgba(10,2,6,0.85); color: #f3dde2; border-color: rgba(224,72,95,0.45); }
+  .theme-vamp .instructions { background: rgba(18,4,12,0.62); color: #f3dde2; border: 1px solid rgba(224,72,95,0.28); }
+  .theme-vamp .instructions strong { color: #ff4d6d; }
+  .theme-vamp input[type="range"] { accent-color: #e0485f; }
+  .theme-pick.tp-vamp { background: linear-gradient(135deg, #1a0612 35%, #b3122e); color: #fff0f2; border-color: rgba(224,72,95,0.5); text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  .theme-switcher .theme-pick.tp-vamp { background-clip: padding-box; }
+  @media (min-width: 701px) { body.theme-vamp .controls { background: rgba(18,4,12,0.72); box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 1px 0 rgba(224,72,95,0.3); } }
+  @media (max-width: 700px) {
+    .theme-vamp h1 { font-size: 2.4rem; letter-spacing: 1px; }
+    body.theme-vamp .controls { background: rgba(18,4,12,0.78); box-shadow: 0 -10px 28px rgba(0,0,0,0.6), 0 -1px 0 rgba(224,72,95,0.35); }
+  }
+
+  /* the lips above the title */
+  .vamp-lips { display: none; position: relative; width: 140px; height: 66px; margin: 0 auto 2px; pointer-events: none; }
+  .theme-vamp .vamp-lips { display: block; }
+  .vamp-lips .glow { position: absolute; left: -30px; top: -20px; width: 200px; height: 110px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,30,70,0.35) 0%, rgba(255,30,70,0) 65%); animation: vGlow 4s ease-in-out infinite; }
+  .vamp-lips svg { position: relative; display: block; transform-origin: 70px 34px; animation: vLips 4s ease-in-out infinite; }
+
+  /* the scene: behind the app (vampScene) and petals drifting in front of it (vampFront) */
+  #vampScene, #vampFront { display: none; position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  #vampScene { z-index: 0; }
+  #vampFront { z-index: 3; }
+  body.theme-vamp #vampScene, body.theme-vamp #vampFront { display: block; }
+  .vs-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #ffd9df; animation: vTwinkle 5s ease-in-out infinite; }
+  .vs-moonglow { position: absolute; right: -60px; top: -100px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(200,20,50,0.28) 0%, rgba(160,10,40,0.1) 40%, rgba(160,10,40,0) 70%); }
+  .vs-moon { position: absolute; right: 12px; top: 12px; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #ff7a7a 0%, #d42a45 45%, #8e0f26 100%); animation: vMoon 6s ease-in-out infinite; }
+  .vs-moon i { position: absolute; border-radius: 50%; background: rgba(110,8,28,0.32); }
+  .vs-bat { position: absolute; left: 0; animation-name: vFlyR; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .vs-bat.l { animation-name: vFlyL; }
+  .vs-bat .w { animation: vWave 2s ease-in-out infinite alternate; }
+  .vs-bat svg { display: block; animation: vFlap 0.24s ease-in-out infinite alternate; }
+  .vs-ground { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100vw, 620px); aspect-ratio: 390 / 220; }
+  .vs-ground svg.castle { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .vs-ground .glow { position: absolute; left: 38%; top: 9%; width: 67%; height: 91%; border-radius: 50%; background: radial-gradient(circle, rgba(255,120,60,0.22) 0%, rgba(255,120,60,0) 65%); animation: vGlow 3s ease-in-out infinite; }
+  .vs-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #0a0206; }
+  .vs-mist { position: absolute; left: -50px; right: -50px; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(190,20,50,0) 0%, rgba(190,20,50,0.22) 55%, rgba(190,20,50,0.05) 100%); filter: blur(8px); animation: vMist 12s ease-in-out infinite alternate; }
+  .vs-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 40%, rgba(5,0,3,0.45) 78%, rgba(5,0,3,0.75) 100%); }
+  .vs-petal { position: absolute; top: -24px; border-radius: 60% 0 60% 0; animation-timing-function: linear; animation-iteration-count: infinite; box-shadow: inset -1px -1px 2px rgba(0,0,0,0.35); }
+  @keyframes vPetalA { 0% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(26px,55vh) rotate(220deg); } 100% { transform: translate(-8px,112vh) rotate(430deg); } }
+  @keyframes vPetalB { 0% { transform: translate(0,0) rotate(40deg); } 50% { transform: translate(-22px,55vh) rotate(-160deg); } 100% { transform: translate(10px,112vh) rotate(-380deg); } }
+  @keyframes vFlyR { from { transform: translateX(-60px); } to { transform: translateX(calc(100vw + 60px)); } }
+  @keyframes vFlyL { from { transform: translateX(calc(100vw + 60px)) scaleX(-1); } to { transform: translateX(-60px) scaleX(-1); } }
+  @keyframes vWave { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+  @keyframes vFlap { from { transform: scaleY(1); } to { transform: scaleY(0.3); } }
+  @keyframes vGlow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  @keyframes vMoon { 0%, 100% { box-shadow: 0 0 50px 14px rgba(220,30,60,0.42), 0 0 120px 40px rgba(160,10,40,0.25); } 50% { box-shadow: 0 0 64px 20px rgba(230,40,70,0.55), 0 0 150px 50px rgba(160,10,40,0.32); } }
+  @keyframes vMist { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
+  @keyframes vCape { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-8deg); } }
+  @keyframes vLid { 0%, 55%, 100% { transform: translateX(0) rotate(0deg); } 62%, 88% { transform: translateX(16px) rotate(8deg); } }
+  @keyframes vEyes { 0%, 58%, 100% { opacity: 0; } 63%, 86% { opacity: 1; } 74% { opacity: 0.2; } 76% { opacity: 1; } }
+  @keyframes vTwinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.7; } }
+  @keyframes vLips { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  @keyframes vGloss { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.5; } }
+  @keyframes vDrip { 0%, 55% { transform: translateY(0) scale(0); opacity: 0; } 65% { transform: translateY(0) scale(1); opacity: 1; } 85% { transform: translateY(4px) scale(1.1,1.3); opacity: 1; } 100% { transform: translateY(26px) scale(0.8); opacity: 0; } }
+  @keyframes vGleam { 0%, 80%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 88% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    #vampScene *, #vampFront *, .vamp-lips * { animation: none !important; }
+    #vampFront, .vs-bat { display: none !important; }
+  }
 </style>
 </head>
 <body class="theme-lofi">
 
 <canvas id="sceneCanvas"></canvas>
+<div id="vampScene" aria-hidden="true">
+  <div class="vs-moonglow"></div>
+  <div class="vs-moon"><i style="left:22px;top:30px;width:18px;height:18px"></i><i style="left:60px;top:58px;width:12px;height:12px"></i><i style="left:52px;top:22px;width:8px;height:8px"></i></div>
+  <div id="vampBats"></div>
+  <div class="vs-floor"></div>
+  <div class="vs-ground">
+    <div class="glow"></div>
+    <svg class="castle" viewBox="0 0 390 220" preserveAspectRatio="xMidYMax meet">
+      <path d="M0 220 L0 150 L20 150 L20 140 L28 140 L28 150 L40 150 L40 140 L48 140 L48 150 L60 150 L60 120 L52 120 L70 78 L88 120 L80 120 L80 150 L140 150 L140 100 L132 100 L155 46 L178 100 L170 100 L170 150 L220 150 L220 130 L212 130 L232 94 L252 130 L244 130 L244 150 L300 150 L300 90 L292 90 L318 28 L344 90 L336 90 L336 150 L390 150 L390 220 Z" fill="#14040c"/>
+      <path d="M318 28 L318 14" stroke="#14040c" stroke-width="2"/>
+      <polygon points="318,14 332,18 318,22" fill="#b3122e" style="transform-origin:318px 18px;animation:vCape 2s ease-in-out infinite"/>
+      <path d="M64 150 L64 140 Q70 132 76 140 L76 150 Z" fill="#ff9a3c" style="animation:vGlow 2.6s ease-in-out infinite"/>
+      <path d="M149 118 L149 106 Q155 98 161 106 L161 118 Z" fill="#ff9a3c" style="animation:vGlow 3.1s ease-in-out infinite"/>
+      <path d="M149 140 L149 130 Q155 123 161 130 L161 140 Z" fill="#ff5a3c" style="animation:vGlow 2.2s ease-in-out infinite"/>
+      <path d="M227 146 L227 138 Q232 132 237 138 L237 146 Z" fill="#ff9a3c" style="animation:vGlow 2.8s ease-in-out infinite"/>
+      <path d="M312 106 L312 96 Q318 88 324 96 L324 106 Z" fill="#ff5a3c" style="animation:vGlow 2.4s ease-in-out infinite"/>
+      <path d="M312 130 L312 120 Q318 112 324 120 L324 130 Z" fill="#ff9a3c" style="animation:vGlow 3.3s ease-in-out infinite"/>
+      <rect x="0" y="196" width="390" height="24" fill="#0a0206"/>
+      <svg x="256" y="104" width="40" height="48" viewBox="0 0 40 48" overflow="visible">
+        <rect x="15" y="30" width="4" height="16" fill="#0d0509"/><rect x="21" y="30" width="4" height="16" fill="#0d0509"/>
+        <g style="transform-origin:20px 12px;animation:vCape 2.4s ease-in-out infinite"><path d="M10 12 L30 12 L36 44 L4 44 Z" fill="#0d0509"/><path d="M12 13 L28 13 L32 42 L8 42 Z" fill="#8e0f26"/></g>
+        <rect x="14" y="12" width="12" height="20" fill="#1c0a14"/>
+        <polygon points="17,12 23,12 20,20" fill="#f3e9ee"/>
+        <polygon points="12,12 9,4 16,11" fill="#8e0f26"/><polygon points="28,12 31,4 24,11" fill="#8e0f26"/>
+        <circle cx="20" cy="7" r="6" fill="#efe6ee"/>
+        <path d="M14 6 Q14 0 20 0.5 Q26 0 26 6 L23 4.5 L20 7.5 L17 4.5 Z" fill="#0d0509"/>
+        <circle cx="18" cy="7.5" r="1" fill="#e0213f"/><circle cx="22" cy="7.5" r="1" fill="#e0213f"/>
+        <path d="M18 10.5 Q20 12 22 10.5" fill="none" stroke="#6b1030" stroke-width=".7"/>
+        <polygon points="18.6,10.8 19.2,12.4 19.8,10.9" fill="#fff"/><polygon points="20.2,10.9 20.8,12.4 21.4,10.8" fill="#fff"/>
+      </svg>
+      <svg x="88" y="178" width="64" height="26" viewBox="0 0 64 26" overflow="visible">
+        <path d="M6 8 L14 2 L54 2 L62 8 L62 18 L54 24 L14 24 L6 18 Z" fill="#2a0e18"/>
+        <circle cx="24" cy="11" r="1.6" fill="#ff2d4b" style="animation:vEyes 9s linear infinite"/>
+        <circle cx="31" cy="11" r="1.6" fill="#ff2d4b" style="animation:vEyes 9s linear infinite"/>
+        <g style="transform-origin:34px 13px;animation:vLid 9s ease-in-out infinite">
+          <path d="M8 7 L15 2 L53 2 L60 7 L60 17 L53 22 L15 22 L8 17 Z" fill="#4a1a28" stroke="#6e2a3c" stroke-width="1"/>
+          <path d="M30 7 L30 17 M25 11 L35 11" stroke="#c9a24c" stroke-width="1.8"/>
+        </g>
+      </svg>
+    </svg>
+  </div>
+  <div class="vs-mist"></div>
+  <div class="vs-vignette"></div>
+</div>
+<div id="vampFront" aria-hidden="true"></div>
 
 <div class="main-content">
+<div class="vamp-lips" aria-hidden="true">
+  <div class="glow"></div>
+  <svg width="140" height="66" viewBox="0 0 140 66">
+    <defs>
+      <linearGradient id="vLipTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3a5c"/><stop offset="1" stop-color="#9c0f2a"/></linearGradient>
+      <linearGradient id="vLipBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3122e"/><stop offset=".45" stop-color="#f0284c"/><stop offset="1" stop-color="#8e0f26"/></linearGradient>
+    </defs>
+    <path d="M6 32 C24 40 46 46 70 46 C94 46 116 40 134 32 C124 49 104 63 70 63 C36 63 16 49 6 32 Z" fill="url(#vLipBot)"/>
+    <path d="M10 32 C30 31 50 31 70 34 C90 31 110 31 130 32 C112 42 90 47.5 70 47.5 C50 47.5 28 42 10 32 Z" fill="#26020a"/>
+    <path d="M22 32.4 C40 31.4 55 32 70 34.2 C85 32 100 31.4 118 32.4 L116 36.6 C100 36.6 85 37.6 70 38 C55 37.6 40 36.6 24 36.6 Z" fill="#f7f1ee"/>
+    <path d="M33 32 L33.5 36.8 M42 31.8 L42.3 37 M58 32.6 L58.2 37.6 M82 32.6 L81.8 37.6 M98 31.8 L97.7 37 M107 32 L106.5 36.8" stroke="#d8ccc8" stroke-width=".6"/>
+    <polygon points="45.5,34 54.5,34.6 50.4,46.5" fill="#fff" stroke="#d8ccc8" stroke-width=".5"/>
+    <polygon points="85.5,34.6 94.5,34 89.6,46.5" fill="#fff" stroke="#d8ccc8" stroke-width=".5"/>
+    <path d="M6 32 C20 22 38 8 54 10 C62 11 66 16 70 18.5 C74 16 78 11 86 10 C102 8 120 22 134 32 C118 30 100 28.5 86 30.5 C80 31.5 75 33.5 70 33.5 C65 33.5 60 31.5 54 30.5 C40 28.5 22 30 6 32 Z" fill="url(#vLipTop)"/>
+    <path d="M44 15 C50 12 58 12.5 63 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" style="animation:vGloss 4s ease-in-out infinite"/>
+    <ellipse cx="60" cy="53" rx="17" ry="3.6" fill="#fff" style="animation:vGloss 4s ease-in-out infinite"/>
+    <ellipse cx="84" cy="55" rx="5" ry="1.6" fill="#fff" opacity=".3"/>
+    <circle cx="89.6" cy="49" r="2.2" fill="#c8102e" style="transform-origin:89.6px 46.5px;animation:vDrip 4.5s ease-in infinite"/>
+    <g style="transform-origin:50px 43px;animation:vGleam 5s ease-in-out infinite"><path d="M50 39.5 L50.8 42.2 L53.5 43 L50.8 43.8 L50 46.5 L49.2 43.8 L46.5 43 L49.2 42.2 Z" fill="#fff"/></g>
+  </svg>
+</div>
 <h1>Choir Looper</h1>
 <p class="subtitle">Loop it. Nail it. Sing it. &#128522;</p>
 <div class="theme-switcher" id="themeSwitcher">
-  <button class="theme-pick tp-lofi active-theme" onclick="setTheme('lofi')">Lofi</button>
+  <button class="theme-pick tp-vamp" onclick="setTheme('vamp')">Vamp</button>
+<button class="theme-pick tp-lofi active-theme" onclick="setTheme('lofi')">Lofi</button>
   <button class="theme-pick tp-deepsea" onclick="setTheme('deepsea')">Sea</button>
   <button class="theme-pick tp-rainbow" onclick="setTheme('rainbow')">Pride</button>
   <button class="theme-pick tp-dark" onclick="setTheme('dark')">Dark</button>
   <button class="theme-pick tp-chaos" onclick="setTheme('chaos')">Chaos</button>
-  <button class="theme-pick tp-halloween" onclick="setTheme('halloween')">Halloween</button>
-</div>
+  </div>
 
 <div class="upload-row">
   <button class="btn primary" id="addBtn">Add audio files</button>
@@ -1753,426 +1874,6 @@ function drawLofi() {
   requestAnimationFrame(drawLofi);
 }
 
-// ===== HALLOWEEN SCENE =====
-// A quiet moonlit night: soft stars, a few slow bats, low fog, rising embers,
-// and a hill with gravestones and a glowing jack-o'-lantern. Nothing flashes.
-const stars = [];
-const bats = [];
-const embers = [];
-const fog = [];
-const floaters = [];
-const walkers = [];
-const castleWindows = [];
-const peeks = [];
-let spookyPhase = 0;
-
-function spawnBat(anywhere) {
-  const w = chaosCanvas.width, h = chaosCanvas.height;
-  const dir = Math.random() < 0.5 ? 1 : -1;
-  bats.push({ x: anywhere ? Math.random()*w : (dir > 0 ? -40 : w + 40), y: h*(0.08 + Math.random()*0.38),
-              vx: dir*(0.35 + Math.random()*0.5), size: 10 + Math.random()*12,
-              flap: Math.random()*Math.PI*2, flapSpeed: 0.09 + Math.random()*0.05, bob: Math.random()*Math.PI*2 });
-}
-
-function initHalloween() {
-  stars.length = 0; bats.length = 0; embers.length = 0; fog.length = 0; floaters.length = 0; walkers.length = 0;
-  const w = chaosCanvas.width, h = chaosCanvas.height;
-  for(let i = 0; i < 80; i++) {
-    stars.push({ x: Math.random()*w, y: Math.random()*h*0.7, r: 0.4 + Math.random()*1.2,
-                 tw: Math.random()*Math.PI*2, speed: 0.004 + Math.random()*0.01 });
-  }
-  for(let i = 0; i < 5; i++) spawnBat(true);
-  for(let i = 0; i < 5; i++) {
-    floaters.push({ x: w*(0.08 + i*0.21 + Math.random()*0.08), y: h*(0.1 + Math.random()*0.3),
-                    size: 0.8 + Math.random()*0.6, bob: Math.random()*Math.PI*2, vx: (Math.random() - 0.5)*0.2 });
-  }
-  spawnWalker(true, 'vampire'); spawnWalker(true, 'werewolf');
-  castleWindows.length = 0; peeks.length = 0;
-  for(let i = 0; i < 7; i++) castleWindows.push([0.12 + Math.random()*0.76, 0.15 + Math.random()*0.45]);
-  peeks.push({ state: 'rise', t: 0, up: 0, kind: 'zombie', wait: 0 });
-  peeks.push({ state: 'wait', t: 0, up: 0, kind: 'vampire', wait: 300 });
-  for(let i = 0; i < 18; i++) {
-    embers.push({ x: Math.random()*w, y: Math.random()*h, r: 1 + Math.random()*2.2,
-                  vy: -(0.15 + Math.random()*0.35), drift: Math.random()*Math.PI*2, alpha: 0.25 + Math.random()*0.4 });
-  }
-  for(let i = 0; i < 5; i++) {
-    fog.push({ x: Math.random()*w, y: h*(0.72 + Math.random()*0.22), rx: w*(0.25 + Math.random()*0.25),
-               ry: h*(0.05 + Math.random()*0.06), vx: (Math.random() < 0.5 ? -1 : 1)*(0.1 + Math.random()*0.15) });
-  }
-}
-
-function drawBat(b) {
-  const c = cctx, s = b.size, f = Math.sin(b.flap);
-  c.save();
-  c.translate(b.x, b.y + Math.sin(b.bob)*s*0.6);
-  c.fillStyle = 'rgba(150,120,195,0.32)';
-  c.beginPath();
-  for(const side of [-1, 1]) {
-    const tipY = -s*0.55*f;
-    c.moveTo(side*s*0.1, -s*0.08);
-    c.quadraticCurveTo(side*s*0.5, tipY - s*0.25, side*s*1.05, tipY);
-    c.quadraticCurveTo(side*s*0.85, tipY*0.5 + s*0.02, side*s*0.7, tipY*0.45 + s*0.16);
-    c.quadraticCurveTo(side*s*0.52, tipY*0.3 + s*0.06, side*s*0.38, tipY*0.25 + s*0.2);
-    c.quadraticCurveTo(side*s*0.24, s*0.08, side*s*0.08, s*0.14);
-  }
-  c.fill();
-  c.beginPath(); c.ellipse(0, 0, s*0.16, s*0.26, 0, 0, Math.PI*2); c.fill();
-  c.beginPath();
-  c.moveTo(-s*0.12, -s*0.18); c.lineTo(-s*0.09, -s*0.38); c.lineTo(-s*0.02, -s*0.22);
-  c.moveTo(s*0.12, -s*0.18); c.lineTo(s*0.09, -s*0.38); c.lineTo(s*0.02, -s*0.22);
-  c.fill();
-  c.restore();
-}
-
-function drawPumpkin(px, py, r, glow, rot) {
-  const c = cctx;
-  const halo = c.createRadialGradient(px, py, 0, px, py, r*5);
-  halo.addColorStop(0, 'rgba(255,140,46,' + (0.22*glow).toFixed(3) + ')');
-  halo.addColorStop(1, 'rgba(255,140,46,0)');
-  c.fillStyle = halo;
-  c.fillRect(px - r*5, py - r*5, r*10, r*10);
-  c.save();
-  c.translate(px, py); c.rotate(rot);
-  c.fillStyle = '#d9661a';
-  c.beginPath(); c.ellipse(-r*0.38, 0, r*0.62, r*0.78, 0, 0, Math.PI*2); c.fill();
-  c.beginPath(); c.ellipse(r*0.38, 0, r*0.62, r*0.78, 0, 0, Math.PI*2); c.fill();
-  c.fillStyle = '#ef7a24';
-  c.beginPath(); c.ellipse(0, 0, r*0.6, r*0.82, 0, 0, Math.PI*2); c.fill();
-  c.fillStyle = '#3d5a2a';
-  c.fillRect(-r*0.08, -r*1.0, r*0.16, r*0.28);
-  c.fillStyle = 'rgba(255,214,120,' + glow.toFixed(3) + ')';
-  c.beginPath();
-  c.moveTo(-r*0.5, -r*0.12); c.lineTo(-r*0.22, -r*0.42); c.lineTo(-r*0.14, -r*0.08);
-  c.moveTo(r*0.5, -r*0.12); c.lineTo(r*0.22, -r*0.42); c.lineTo(r*0.14, -r*0.08);
-  c.moveTo(-r*0.55, r*0.18);
-  c.quadraticCurveTo(0, r*0.75, r*0.55, r*0.18);
-  c.quadraticCurveTo(0, r*0.38, -r*0.55, r*0.18);
-  c.fill();
-  c.restore();
-}
-
-// ----- the night walkers: a vampire, a werewolf and a zombie, all slow and friendly-spooky -----
-function drawLeg(x, y, len, angle, width, color) {
-  const c = cctx;
-  c.save(); c.translate(x, y); c.rotate(angle);
-  c.fillStyle = color;
-  c.fillRect(-width/2, 0, width, len);
-  c.restore();
-}
-
-function drawVampire(H, step) {
-  const c = cctx, swing = Math.sin(step)*0.35;
-  drawLeg(-H*0.04, -H*0.46, H*0.46, swing, H*0.07, '#1a1020');
-  drawLeg(H*0.04, -H*0.46, H*0.46, -swing, H*0.07, '#1a1020');
-  // cape, billowing a little as he walks
-  const flutter = Math.sin(step*0.5)*H*0.04;
-  c.fillStyle = '#120814';
-  c.beginPath();
-  c.moveTo(-H*0.12, -H*0.82); c.lineTo(H*0.12, -H*0.82);
-  c.lineTo(-H*0.05 + flutter, -H*0.08); c.lineTo(-H*0.36 + flutter, -H*0.12);
-  c.closePath(); c.fill();
-  c.fillStyle = '#6b1030';
-  c.beginPath();
-  c.moveTo(-H*0.1, -H*0.8); c.lineTo(-H*0.08 + flutter, -H*0.14); c.lineTo(-H*0.3 + flutter, -H*0.16);
-  c.closePath(); c.fill();
-  // body with a white shirt front
-  c.fillStyle = '#1c1424';
-  c.fillRect(-H*0.1, -H*0.84, H*0.2, H*0.4);
-  c.fillStyle = '#e8e2ec';
-  c.beginPath(); c.moveTo(-H*0.04, -H*0.84); c.lineTo(H*0.04, -H*0.84); c.lineTo(0, -H*0.66); c.closePath(); c.fill();
-  // high collar
-  c.fillStyle = '#6b1030';
-  c.beginPath(); c.moveTo(-H*0.13, -H*0.84); c.lineTo(-H*0.16, -H*1.0); c.lineTo(-H*0.04, -H*0.86); c.closePath(); c.fill();
-  // pale head, slicked hair with a widow's peak, red eyes
-  c.fillStyle = '#e6e0ea';
-  c.beginPath(); c.arc(0, -H*0.93, H*0.09, 0, Math.PI*2); c.fill();
-  c.fillStyle = '#120814';
-  c.beginPath(); c.arc(0, -H*0.95, H*0.095, Math.PI*1.05, Math.PI*1.95); c.lineTo(H*0.02, -H*0.96); c.lineTo(0, -H*0.92); c.closePath(); c.fill();
-  c.fillStyle = '#c0213a';
-  c.beginPath(); c.arc(H*0.045, -H*0.93, H*0.012, 0, Math.PI*2); c.fill();
-}
-
-function drawWerewolf(H, step) {
-  const c = cctx, swing = Math.sin(step)*0.4;
-  drawLeg(-H*0.06, -H*0.42, H*0.42, swing, H*0.09, '#4a3123');
-  drawLeg(H*0.06, -H*0.42, H*0.42, -swing, H*0.09, '#4a3123');
-  // bushy tail, swaying a little
-  const sway = Math.sin(step*0.5)*H*0.03;
-  c.fillStyle = '#5a3d2b';
-  c.beginPath(); c.moveTo(-H*0.1, -H*0.5); c.quadraticCurveTo(-H*0.32, -H*0.5 + sway, -H*0.3, -H*0.3 + sway);
-  c.quadraticCurveTo(-H*0.2, -H*0.4, -H*0.08, -H*0.42); c.fill();
-  // hunched furry body with a ragged back
-  c.fillStyle = '#6b4a33';
-  c.beginPath(); c.moveTo(-H*0.12, -H*0.7); c.lineTo(-H*0.1, -H*0.8); c.lineTo(-H*0.05, -H*0.74); c.lineTo(-H*0.02, -H*0.84); c.lineTo(H*0.03, -H*0.77); c.lineTo(H*0.06, -H*0.84); c.lineTo(H*0.1, -H*0.74); c.fill();
-  c.beginPath(); c.ellipse(H*0.02, -H*0.6, H*0.16, H*0.22, 0.25, 0, Math.PI*2); c.fill();
-  // arm hanging forward with claws
-  const arm = Math.sin(step + Math.PI)*0.3 - 0.5;
-  c.save(); c.translate(H*0.08, -H*0.72); c.rotate(arm);
-  c.fillStyle = '#5a3d2b'; c.fillRect(-H*0.04, 0, H*0.08, H*0.34);
-  c.fillStyle = '#e8dcc0';
-  c.beginPath(); c.moveTo(-H*0.04, H*0.34); c.lineTo(-H*0.02, H*0.4); c.lineTo(0, H*0.34); c.lineTo(H*0.02, H*0.4); c.lineTo(H*0.04, H*0.34); c.fill();
-  c.restore();
-  // wolf head: ears, snout, a yellow eye
-  c.fillStyle = '#6b4a33';
-  c.beginPath(); c.ellipse(H*0.14, -H*0.84, H*0.1, H*0.09, 0, 0, Math.PI*2); c.fill();
-  c.beginPath(); c.moveTo(H*0.08, -H*0.9); c.lineTo(H*0.07, -H*1.02); c.lineTo(H*0.14, -H*0.92); c.fill();
-  c.beginPath(); c.moveTo(H*0.15, -H*0.92); c.lineTo(H*0.17, -H*1.03); c.lineTo(H*0.22, -H*0.9); c.fill();
-  c.beginPath(); c.moveTo(H*0.2, -H*0.88); c.lineTo(H*0.34, -H*0.82); c.lineTo(H*0.2, -H*0.77); c.fill();
-  c.fillStyle = '#ffd84a';
-  c.beginPath(); c.arc(H*0.18, -H*0.87, H*0.015, 0, Math.PI*2); c.fill();
-  c.fillStyle = '#1a1010';
-  c.beginPath(); c.arc(H*0.335, -H*0.82, H*0.015, 0, Math.PI*2); c.fill();
-}
-
-function drawZombie(H, step) {
-  const c = cctx, swing = Math.sin(step)*0.3;
-  // one stiff leg, one dragging
-  drawLeg(-H*0.05, -H*0.46, H*0.46, swing*0.5, H*0.08, '#2d3a55');
-  drawLeg(H*0.05, -H*0.46, H*0.46, -swing, H*0.08, '#2d3a55');
-  c.save();
-  c.rotate(0.08 + Math.sin(step)*0.04);
-  // torn shirt
-  c.fillStyle = '#4a6d8c';
-  c.beginPath();
-  c.moveTo(-H*0.11, -H*0.82); c.lineTo(H*0.11, -H*0.82); c.lineTo(H*0.11, -H*0.48);
-  c.lineTo(H*0.06, -H*0.44); c.lineTo(H*0.02, -H*0.49); c.lineTo(-H*0.04, -H*0.43); c.lineTo(-H*0.11, -H*0.48);
-  c.closePath(); c.fill();
-  // arms reaching forward
-  c.fillStyle = '#7fae6a';
-  c.fillRect(H*0.02, -H*0.8 + Math.sin(step*0.5)*H*0.01, H*0.3, H*0.06);
-  c.fillRect(H*0.0, -H*0.72 - Math.sin(step*0.5)*H*0.01, H*0.28, H*0.06);
-  // tilted green head with dark eyes and a stitched mouth
-  c.beginPath(); c.arc(H*0.02, -H*0.92, H*0.09, 0, Math.PI*2); c.fill();
-  c.fillStyle = '#2b3a22';
-  c.beginPath(); c.arc(H*0.05, -H*0.94, H*0.014, 0, Math.PI*2); c.fill();
-  c.beginPath(); c.arc(H*0.0, -H*0.945, H*0.012, 0, Math.PI*2); c.fill();
-  c.fillRect(H*0.0, -H*0.88, H*0.07, H*0.008);
-  c.restore();
-}
-
-const WALKERS = { vampire: drawVampire, werewolf: drawWerewolf, zombie: drawZombie };
-const WALKER_KINDS = Object.keys(WALKERS);
-function randomKind() { return WALKER_KINDS[Math.floor(Math.random()*WALKER_KINDS.length)]; }
-
-// ----- the castle: a battlement wall across the screen with a tall tower at each edge -----
-// The towers sit at the edges so they show beside the parts on a computer.
-function castleLayout(w, h) {
-  const tw = Math.max(44, Math.min(130, w*0.075));
-  const m = Math.max(12, Math.min(26, w*0.02));
-  return { tw, m, lx: Math.max(tw*0.55, w*0.05), rx: Math.min(w - tw*0.55, w*0.95),
-           wallTop: h*0.5, ltTop: h*0.2, rtTop: h*0.25 };
-}
-
-function spawnWalker(anywhere, kind) {
-  const w = chaosCanvas.width, h = chaosCanvas.height, L = castleLayout(w, h);
-  const dir = Math.random() < 0.5 ? 1 : -1;
-  kind = kind || randomKind();
-  walkers.push({ kind, dir, x: anywhere ? L.lx + Math.random()*(L.rx - L.lx) : (dir > 0 ? L.lx : L.rx),
-                 speed: kind === 'zombie' ? 0.25 : 0.35 + Math.random()*0.15, step: Math.random()*Math.PI*2 });
-}
-
-function drawSmallTower(x, top, tw, h) {
-  const c = cctx;
-  c.fillStyle = '#1c1126';
-  c.fillRect(x - tw/2, top, tw, h - top);
-  c.fillStyle = '#160d1f';
-  c.beginPath(); c.moveTo(x - tw*0.62, top); c.lineTo(x, top - tw*1.2); c.lineTo(x + tw*0.62, top); c.fill();
-  c.fillStyle = 'rgba(255,150,60,0.28)';
-  c.beginPath(); c.arc(x, top + tw*0.5, tw*0.13, Math.PI, 0); c.lineTo(x + tw*0.13, top + tw*0.8); c.lineTo(x - tw*0.13, top + tw*0.8); c.fill();
-}
-
-function drawWallBody(L, w, h) {
-  const c = cctx;
-  c.fillStyle = '#20142b';
-  c.fillRect(0, L.wallTop, w, h - L.wallTop);
-  // a few warm windows
-  c.fillStyle = 'rgba(255,150,60,0.22)';
-  castleWindows.forEach(([fx, fy]) => {
-    const x = w*fx, y = L.wallTop + (h - L.wallTop)*fy, ww = L.m*0.5;
-    c.beginPath(); c.arc(x, y, ww, Math.PI, 0); c.lineTo(x + ww, y + ww*1.8); c.lineTo(x - ww, y + ww*1.8); c.fill();
-  });
-}
-
-function drawParapet(L, w) {
-  const c = cctx, m = L.m;
-  c.fillStyle = '#291b35';
-  c.fillRect(0, L.wallTop - m*0.1, w, m*0.8);
-  for(let x = -m*0.5; x < w; x += m*2) c.fillRect(x, L.wallTop - m*0.9, m, m*0.85);
-}
-
-function drawTower(x, top, L, h, peek) {
-  const c = cctx, tw = L.tw;
-  c.fillStyle = '#291b35';
-  c.fillRect(x - tw/2, top, tw, h - top);
-  // pointed roof with a little flag
-  c.fillStyle = '#1a0f23';
-  c.beginPath(); c.moveTo(x - tw*0.66, top); c.lineTo(x, top - tw*1.25); c.lineTo(x + tw*0.66, top); c.fill();
-  c.strokeStyle = '#1a0f23'; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(x, top - tw*1.25); c.lineTo(x, top - tw*1.55); c.stroke();
-  c.fillStyle = '#5e3a8e';
-  const wave = Math.sin(spookyPhase*2 + x)*tw*0.03;
-  c.beginPath(); c.moveTo(x, top - tw*1.55); c.lineTo(x + tw*0.28, top - tw*1.48 + wave); c.lineTo(x, top - tw*1.4); c.fill();
-  // the window someone peeks out of
-  const ww = tw*0.42, wh = tw*0.62, wx = x - ww/2, wy = top + tw*0.35;
-  c.save();
-  c.beginPath(); c.arc(x, wy + ww/2, ww/2, Math.PI, 0); c.lineTo(wx + ww, wy + wh); c.lineTo(wx, wy + wh); c.closePath();
-  c.fillStyle = 'rgba(255,150,60,0.4)'; c.fill();
-  c.clip();
-  if(peek.up > 0) {
-    const H = wh*1.25, cy = wy + wh*0.5;
-    const hidden = wy + wh + H*0.12;
-    const face = x < L.lx + 1 ? 1 : -1;
-    c.translate(x - face*(peek.kind === 'werewolf' ? H*0.14 : H*0.02), hidden + H*0.92 - peek.up*(hidden - cy));
-    c.scale(face, 1);
-    WALKERS[peek.kind](H, 0);
-  }
-  c.restore();
-  // window ledge
-  c.fillStyle = '#1a0f23';
-  c.fillRect(wx - tw*0.06, wy + wh, ww + tw*0.12, tw*0.06);
-}
-
-// someone rises into the tower window, looks around for a bit, then ducks back down
-function updatePeek(p) {
-  p.t++;
-  if(p.state === 'wait' && p.t > p.wait) { p.state = 'rise'; p.t = 0; p.kind = randomKind(); }
-  else if(p.state === 'rise') { p.up = Math.min(1, p.t/90); if(p.up >= 1) { p.state = 'hold'; p.t = 0; } }
-  else if(p.state === 'hold' && p.t > 200) { p.state = 'sink'; p.t = 0; }
-  else if(p.state === 'sink') { p.up = Math.max(0, 1 - p.t/90); if(p.up <= 0) { p.state = 'wait'; p.t = 0; p.wait = 240 + Math.random()*480; } }
-}
-
-function drawHill(w, h) {
-  const c = cctx, base = h*0.93;
-  c.fillStyle = '#0a0610';
-  c.beginPath();
-  c.moveTo(0, h);
-  c.lineTo(0, base);
-  c.quadraticCurveTo(w*0.25, base - h*0.07, w*0.5, base - h*0.02);
-  c.quadraticCurveTo(w*0.78, base + h*0.03, w, base - h*0.04);
-  c.lineTo(w, h);
-  c.fill();
-  // gravestones
-  const u = Math.max(10, Math.min(w, h)*0.028);
-  [[0.30, 1], [0.36, 0.8], [0.70, 1.1], [0.88, 0.85]].forEach(([fx, k]) => {
-    const x = w*fx, gw = u*1.3*k, gh = u*1.9*k;
-    const y = base - h*0.035 - (fx < 0.5 ? h*0.015 : -h*0.01);
-    c.beginPath();
-    c.moveTo(x - gw/2, y + gh*0.4);
-    c.lineTo(x - gw/2, y - gh*0.3);
-    c.arc(x, y - gh*0.3, gw/2, Math.PI, 0);
-    c.lineTo(x + gw/2, y + gh*0.4);
-    c.fill();
-  });
-  // jack-o'-lantern with a slow, soft candle glow
-  const r = u*1.5;
-  drawPumpkin(w*0.14, base - h*0.035 - r*0.55, r, 0.8 + 0.08*Math.sin(spookyPhase*1.3) + 0.04*Math.sin(spookyPhase*3.1), 0);
-}
-
-function drawHalloween() {
-  if(currentScene !== 'halloween') return;
-  const w = chaosCanvas.width, h = chaosCanvas.height;
-  if(w < 2 || h < 2) { resizeChaos(); requestAnimationFrame(drawHalloween); return; }
-  spookyPhase += 0.01;
-  cctx.clearRect(0, 0, w, h);
-
-  // stars, twinkling very slowly
-  stars.forEach(st => {
-    st.tw += st.speed;
-    cctx.fillStyle = 'rgba(240,228,210,' + (0.25 + 0.3*Math.abs(Math.sin(st.tw))).toFixed(3) + ')';
-    cctx.beginPath(); cctx.arc(st.x, st.y, st.r, 0, Math.PI*2); cctx.fill();
-  });
-
-  // full moon with a soft halo
-  const mr = Math.max(28, Math.min(80, Math.min(w, h)*0.07));
-  // on a phone the moon tucks into the top corner, next to the title
-  const mx = w < 700 ? w - mr - 12 : w*0.82, my = w < 700 ? mr + 14 : h*0.15;
-  const halo = cctx.createRadialGradient(mx, my, mr*0.8, mx, my, mr*5);
-  halo.addColorStop(0, 'rgba(240,226,190,0.16)');
-  halo.addColorStop(1, 'rgba(240,226,190,0)');
-  cctx.fillStyle = halo;
-  cctx.fillRect(mx - mr*5, my - mr*5, mr*10, mr*10);
-  cctx.fillStyle = '#efe3c2';
-  cctx.beginPath(); cctx.arc(mx, my, mr, 0, Math.PI*2); cctx.fill();
-  cctx.fillStyle = 'rgba(190,170,130,0.35)';
-  [[-0.3,-0.2,0.18],[0.25,0.1,0.13],[-0.05,0.35,0.1],[0.35,-0.35,0.08]].forEach(([dx, dy, k]) => {
-    cctx.beginPath(); cctx.arc(mx + dx*mr, my + dy*mr, k*mr, 0, Math.PI*2); cctx.fill();
-  });
-
-  // the castle, with the night walkers strolling along its battlements
-  const L = castleLayout(w, h);
-  drawSmallTower(w*0.3, h*0.34, L.tw*0.7, h);
-  drawSmallTower(w*0.7, h*0.37, L.tw*0.7, h);
-  drawWallBody(L, w, h);
-  const wh = Math.max(50, Math.min(100, Math.min(w, h)*0.11));
-  for(let i = walkers.length - 1; i >= 0; i--) {
-    const k = walkers[i];
-    k.x += k.dir*k.speed; k.step += k.speed*0.12;
-    if((k.dir > 0 && k.x > L.rx) || (k.dir < 0 && k.x < L.lx)) { walkers.splice(i, 1); continue; }
-    cctx.save();
-    cctx.translate(k.x, L.wallTop + L.m*0.3);
-    cctx.scale(k.dir, 1);
-    WALKERS[k.kind](wh, k.step);
-    cctx.restore();
-  }
-  if(walkers.length < 3 && Math.random() < 0.004) spawnWalker(false);
-  drawParapet(L, w);
-  peeks.forEach(updatePeek);
-  drawTower(L.lx, L.ltTop, L, h, peeks[0]);
-  drawTower(L.rx, L.rtTop, L, h, peeks[1]);
-
-  // pumpkins floating high in the air, bobbing gently
-  const pu = Math.max(10, Math.min(w, h)*0.028);
-  floaters.forEach(f => {
-    f.bob += 0.012; f.x += f.vx;
-    if(f.x < -60) f.x = w + 60; if(f.x > w + 60) f.x = -60;
-    drawPumpkin(f.x, f.y + Math.sin(f.bob)*pu*0.8, pu*f.size, 0.75 + 0.1*Math.sin(f.bob*1.7), Math.sin(f.bob)*0.12);
-  });
-
-  // bats drift across, a few at a time
-  for(let i = bats.length - 1; i >= 0; i--) {
-    const b = bats[i];
-    b.x += b.vx; b.flap += b.flapSpeed; b.bob += 0.02;
-    if(b.x < -60 || b.x > w + 60) { bats.splice(i, 1); spawnBat(false); continue; }
-    drawBat(b);
-  }
-
-  // embers rising from the pumpkin patch
-  embers.forEach(e => {
-    e.y += e.vy; e.drift += 0.012; e.x += Math.sin(e.drift)*0.25;
-    if(e.y < -10) { e.y = h + 10; e.x = Math.random()*w; }
-    const g = cctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r*4);
-    g.addColorStop(0, 'rgba(255,170,80,' + e.alpha.toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(255,120,40,0)');
-    cctx.fillStyle = g;
-    cctx.beginPath(); cctx.arc(e.x, e.y, e.r*4, 0, Math.PI*2); cctx.fill();
-  });
-
-  drawHill(w, h);
-
-  // low fog rolling over the hill
-  fog.forEach(f => {
-    f.x += f.vx;
-    if(f.x - f.rx > w) f.x = -f.rx;
-    if(f.x + f.rx < 0) f.x = w + f.rx;
-    const g = cctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.rx);
-    g.addColorStop(0, 'rgba(185,165,215,0.09)');
-    g.addColorStop(1, 'rgba(185,165,215,0)');
-    cctx.fillStyle = g;
-    cctx.save(); cctx.translate(f.x, f.y); cctx.scale(1, f.ry/f.rx); cctx.translate(-f.x, -f.y);
-    cctx.beginPath(); cctx.arc(f.x, f.y, f.rx, 0, Math.PI*2); cctx.fill();
-    cctx.restore();
-  });
-
-  // vignette keeps the controls readable on top
-  const vig = cctx.createRadialGradient(w/2, h/2, Math.min(w,h)*0.25, w/2, h/2, Math.max(w,h)*0.75);
-  vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, 'rgba(0,0,0,0.4)');
-  cctx.fillStyle = vig;
-  cctx.fillRect(0, 0, w, h);
-
-  requestAnimationFrame(drawHalloween);
-}
-
 // ===== SCENE DISPATCHER =====
 let currentScene = null;
 function startScene(name) {
@@ -2183,7 +1884,6 @@ function startScene(name) {
   if(name === 'chaos') startChaos();
   else if(name === 'deepsea') { initDeepsea(); drawDeepsea(); }
   else if(name === 'lofi') { initLofi(); drawLofi(); }
-  else if(name === 'halloween') { initHalloween(); drawHalloween(); }
 }
 function stopScene() {
   currentScene = null;
@@ -2198,9 +1898,9 @@ function restartScene() {
   startScene(n);
 }
 
-const WAVE_COLOR = { dark:'#7f93b5', rainbow:'#ffffff', deepsea:'#4ff2e9', chaos:'#ff5cf5', lofi:'#f0b184', halloween:'#b48ae6' };
-const THEMES = ['lofi','deepsea','rainbow','dark','chaos','halloween'];
-const CANVAS_THEMES = ['chaos','deepsea','lofi','halloween'];
+const WAVE_COLOR = { dark:'#7f93b5', rainbow:'#ffffff', deepsea:'#4ff2e9', chaos:'#ff5cf5', lofi:'#f0b184', vamp:'#e0485f' };
+const THEMES = ['vamp','lofi','deepsea','rainbow','dark','chaos'];
+const CANVAS_THEMES = ['chaos','deepsea','lofi'];
 const PEAK_BUCKETS = 4000;
 const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const SPEAKER_BODY = '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>';
@@ -2243,9 +1943,42 @@ function hideStatus() { statusMsg.className = 'status-msg'; }
 function hasSel() { return selStart !== null && selEnd !== null && selEnd - selStart > 0.05; }
 function loopActive() { return isLooping && hasSel(); }
 
+/* ---------- vamp scene: stars, bats and rose petals are made once, the first time Vamp is picked ---------- */
+let vampBuilt = false;
+function buildVampScene() {
+  if(vampBuilt) return;
+  vampBuilt = true;
+  const scene = document.getElementById('vampScene'), front = document.getElementById('vampFront');
+  const batsEl = document.getElementById('vampBats'), vignette = scene.querySelector('.vs-vignette');
+  const mk = (cls, css) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; return d; };
+  for(let i = 0; i < 24; i++) {
+    scene.insertBefore(mk('vs-star', 'left:' + (Math.random()*100).toFixed(1) + '%;top:' + (Math.random()*62).toFixed(1) + '%;animation-delay:' + (-Math.random()*5).toFixed(1) + 's'), batsEl);
+  }
+  const BAT = '<svg width="40" height="18" viewBox="0 0 40 18"><path d="M20 6 C18 2 16 2 15.5 5 L14 1.5 L13.2 6 C10 2.5 5 1.5 0 4 C4 6 5 9 4 12 C7 10 10 11 12 14 C14 11 17 11 20 14 C23 11 26 11 28 14 C30 11 33 10 36 12 C35 9 36 6 40 4 C35 1.5 30 2.5 26.8 6 L26 1.5 L24.5 5 C24 2 22 2 20 6 Z" fill="#1a0510" stroke="rgba(255,90,120,0.45)" stroke-width=".7"/><circle cx="18.5" cy="7.2" r=".8" fill="#ff4d6d"/><circle cx="21.5" cy="7.2" r=".8" fill="#ff4d6d"/></svg>';
+  for(let i = 0; i < 7; i++) {
+    const top = i % 3 === 0 ? 20 + Math.random()*55 + 'vh' : 20 + Math.random()*170 + 'px';
+    const bat = mk('vs-bat' + (i % 2 ? ' l' : ''), 'top:' + top + ';animation-duration:' + (12 + Math.random()*12).toFixed(1) + 's;animation-delay:' + (-Math.random()*24).toFixed(1) + 's');
+    const w = mk('w', 'animation-duration:' + (1.6 + Math.random()).toFixed(1) + 's;animation-delay:' + (-Math.random()*2).toFixed(1) + 's;scale:' + (0.6 + Math.random()*0.7).toFixed(2));
+    w.innerHTML = BAT;
+    w.firstChild.style.animationDuration = (0.18 + Math.random()*0.12).toFixed(2) + 's';
+    bat.appendChild(w); batsEl.appendChild(bat);
+  }
+  const reds = ['#c41e3a', '#a3122c', '#e0485f', '#7d0b20'];
+  for(let i = 0; i < 30; i++) {
+    const inFront = i % 3 !== 0;
+    const size = inFront ? 7 + Math.random()*6 : 4 + Math.random()*3;
+    const petal = mk('vs-petal', 'left:' + (Math.random()*100).toFixed(1) + '%;width:' + size.toFixed(1) + 'px;height:' + (size*0.8).toFixed(1) + 'px;background:' + reds[i % 4] +
+      ';opacity:' + (inFront ? 0.8 + Math.random()*0.2 : 0.45 + Math.random()*0.2).toFixed(2) + (inFront ? ';filter:drop-shadow(0 0 4px rgba(255,40,80,0.35))' : '') +
+      ';animation-name:' + (i % 2 ? 'vPetalA' : 'vPetalB') + ';animation-duration:' + (inFront ? 9 + Math.random()*6 : 15 + Math.random()*8).toFixed(1) + 's;animation-delay:' + (-Math.random()*22).toFixed(1) + 's');
+    if(inFront) front.appendChild(petal); else scene.insertBefore(petal, vignette);
+  }
+}
+
 /* ---------- theme ---------- */
 function setTheme(name) {
+  if(name === 'halloween') name = 'vamp';   // Halloween was replaced by Vamp
   if(THEMES.indexOf(name) === -1) name = 'lofi';
+  if(name === 'vamp') buildVampScene();
   theme = name;
   document.body.className = 'theme-' + name;
   if(CANVAS_THEMES.indexOf(name) !== -1) startScene(name); else stopScene();
@@ -2270,7 +2003,7 @@ function restoreSettings() {
   try {
     const s = JSON.parse(localStorage.getItem('choirMultitrack') || '{}');
     if(typeof s.selStart === 'number' && typeof s.selEnd === 'number') savedSel = [s.selStart, s.selEnd];
-    setTheme(s.theme && THEMES.indexOf(s.theme) !== -1 ? s.theme : 'lofi');
+    setTheme(s.theme || 'lofi');
     if(s.speed) { speed = s.speed; speedSlider.value = speed; showSpeed(); }
     if(s.isLooping) { isLooping = true; loopBtn.textContent = 'Loop: On'; loopBtn.classList.add('active'); }
   } catch(e) { setTheme('lofi'); }
