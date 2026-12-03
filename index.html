@@ -2022,9 +2022,50 @@ function ensureCtx() {
     freqData = new Uint8Array(analyser.fftSize);
     mixBus.connect(analyser);
     analyser.connect(ctx.destination);
+    const c = ctx;
+    c.onstatechange = () => { if(c === ctx && c.state !== 'running' && isPlaying) interruptPlayback(); };
   }
   if(ctx.state === 'suspended') ctx.resume();
   return ctx;
+}
+
+/* ---------- screen lock, calls and other apps ----------
+   On a phone, locking the screen (or a call, or another app taking the sound)
+   freezes the audio engine. Its clock stops, so the parts go quiet and the
+   playhead stands still, while the app still thought it was playing. Now the
+   app notices, pauses cleanly where the music stopped, and the next tap on
+   play starts again. If the engine stays stuck (iPhones sometimes leave it
+   frozen for good), that tap builds a fresh one; the loaded parts are kept. */
+let ctxBroken = false;     // the engine froze and did not come back: rebuild on the next tap
+let pendingStart = null;   // play was tapped and is waiting for the engine to wake up
+const watchdog = { ct: -1, wall: 0 };
+
+function interruptPlayback() {
+  if(!isPlaying) return;
+  pausedAt = currentPos();
+  stopSources();
+  isPlaying = false;
+  setPlayIcon(false);
+  stopSilentKeeper();
+  releaseWakeLock();
+  updatePlayheads();
+  updateClock();
+  showStatus('Paused because the screen locked or another app took the sound. Tap play to carry on.', 'info', 7000);
+}
+
+function rebuildAudio() {
+  stopSources();
+  const old = ctx;
+  ctx = null; mixBus = null; analyser = null;
+  if(old) { old.onstatechange = null; try { old.close(); } catch(e) {} }
+  ensureCtx();
+  tracks.forEach(tr => {
+    try { tr.gain.disconnect(); } catch(e) {}
+    tr.gain = ctx.createGain();
+    tr.gain.connect(mixBus);
+  });
+  applyGains();
+  ctxBroken = false;
 }
 
 /* Older iPhones have no audioSession API. Web Audio follows the silent
@@ -2512,7 +2553,30 @@ function stopSources() {
 
 function startPlayback(from) {
   if(!tracks.length) return;
-  ensureCtx();
+  if(ctxBroken || (ctx && ctx.state === 'closed')) rebuildAudio();
+  else ensureCtx();
+  if(ctx.state === 'running') { startNow(from); return; }
+  // the engine is asleep (screen was locked, a call came in): wake it, then start
+  pendingStart = from;
+  setPlayIcon(true);
+  const c = ctx;
+  let woke;
+  try { woke = Promise.resolve(c.resume()).catch(() => {}); } catch(e) { woke = Promise.resolve(); }
+  Promise.race([woke, new Promise(r => setTimeout(r, 1200))]).then(() => {
+    if(pendingStart === null || c !== ctx) return;
+    const f = pendingStart;
+    pendingStart = null;
+    if(c.state === 'running') startNow(f);
+    else {
+      ctxBroken = true;
+      pausedAt = f;
+      setPlayIcon(false);
+      showStatus('The sound got stuck after the screen lock. Tap play once more.', 'info', 7000);
+    }
+  });
+}
+
+function startNow(from) {
   padTracks();
   stopSources();
 
@@ -2542,12 +2606,14 @@ function startPlayback(from) {
   playOffset = from;
   playStartCtx = when;
   isPlaying = true;
+  watchdog.ct = -1; watchdog.wall = performance.now();
   setPlayIcon(true);
   startSilentKeeper();
   acquireWakeLock();
 }
 
 function stopPlayback() {
+  if(pendingStart !== null) { pausedAt = pendingStart; pendingStart = null; }
   if(isPlaying) pausedAt = currentPos();
   stopSources();
   isPlaying = false;
@@ -2560,6 +2626,7 @@ function seek(t) {
   const wasPlaying = isPlaying;
   pausedAt = Math.max(0, Math.min(t, duration));
   if(wasPlaying) startPlayback(pausedAt);
+  else if(pendingStart !== null) pendingStart = pausedAt;
   else { stopSources(); updatePlayheads(); updateClock(); }
 }
 
@@ -2611,7 +2678,7 @@ holdToSkip(fwdBtn, 1);
 
 playBtn.addEventListener('click', () => {
   if(!tracks.length) return;
-  if(isPlaying) stopPlayback();
+  if(isPlaying || pendingStart !== null) stopPlayback();
   else startPlayback(loopActive() ? Math.max(pausedAt, selStart) : pausedAt);
 });
 
@@ -2803,6 +2870,11 @@ function updateClock() {
 }
 
 function tick() {
+  if(isPlaying && ctx && document.visibilityState === 'visible') {
+    const now = performance.now();
+    if(ctx.currentTime !== watchdog.ct) { watchdog.ct = ctx.currentTime; watchdog.wall = now; }
+    else if(now - watchdog.wall > 1500) { ctxBroken = ctx.state === 'running'; interruptPlayback(); }
+  }
   if(isPlaying) {
     if(!loopActive() && currentPos() >= duration - 0.02) {
       pausedAt = 0;
@@ -2822,9 +2894,13 @@ async function acquireWakeLock() {
 function releaseWakeLock() {
   if(wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
 }
-document.addEventListener('visibilitychange', () => {
-  if(document.visibilityState === 'visible' && isPlaying) acquireWakeLock();
-});
+function onReturn() {
+  if(document.visibilityState !== 'visible') return;
+  if(isPlaying && ctx && ctx.state !== 'running') interruptPlayback();
+  if(isPlaying) { acquireWakeLock(); watchdog.wall = performance.now(); }
+}
+document.addEventListener('visibilitychange', onReturn);
+window.addEventListener('pageshow', onReturn);
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
